@@ -3081,7 +3081,7 @@
     // Parse Vertical Beam width from CSV headers (S1_Vertical Beam width / S2_Vertical Beam width / S3_Vertical Beam width)
     function resolveSectorVerticalBw(secObj) {
       if (!secObj) return { val: null, verified: false };
-      const rawVbw = secObj.verticalBw ?? secObj.verticalBeamWidth ?? secObj["Vertical Beam width"] ?? secObj["S1_Vertical Beam width"] ?? secObj["S2_Vertical Beam width"] ?? secObj["S3_Vertical Beam width"];
+      const rawVbw = secObj.vbw ?? secObj.verticalBw ?? secObj.verticalBeamWidth ?? secObj["Vertical Beam width"] ?? secObj["S1_Vertical Beam width"] ?? secObj["S2_Vertical Beam width"] ?? secObj["S3_Vertical Beam width"];
       const parsed = parseFloat(rawVbw);
       if (!isNaN(parsed) && parsed > 0) {
         return { val: parsed, verified: true };
